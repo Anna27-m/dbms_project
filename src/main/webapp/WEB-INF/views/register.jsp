@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart City - Register</title>
+    <title>Smart City - ${isUpdate ? 'Update' : 'Register'}</title>
     <link rel="icon" href="data:,">
     <style>
         * {
@@ -56,6 +56,12 @@
         .btn:hover {
             background: #5568d3;
         }
+        .btn-update {
+            background: #f6ad55;
+        }
+        .btn-update:hover {
+            background: #ed8936;
+        }
         .btn-secondary {
             background: #48bb78;
             margin-top: 10px;
@@ -68,27 +74,46 @@
             text-align: center;
             margin-bottom: 15px;
         }
+        .password-note {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: -5px;
+            margin-bottom: 10px;
+        }
     </style>
 </head>
 <body>
 <div class="container">
-    <h2>📝 Register Citizen</h2>
+    <h2>${isUpdate ? ' Update Profile' : ' Register Citizen'}</h2>
 
     <c:if test="${not empty error}">
         <div class="error">${error}</div>
     </c:if>
 
-    <form action="${pageContext.request.contextPath}/register" method="post">
+    <form action="${isUpdate ? '/update/'.concat(citizen.id) : '/register'}" method="post">
+        <c:if test="${isUpdate}">
+            <input type="hidden" name="returnToProfile" value="${isProfile ? 'true' : 'false'}" />
+        </c:if>
+        
         <input type="text" name="name" placeholder="Name" value="${citizen.name}" required />
         <input type="number" name="age" placeholder="Age" value="${citizen.age}" required />
         <input type="text" name="gender" placeholder="Gender" value="${citizen.gender}" required />
         <input type="text" name="address" placeholder="Address" value="${citizen.address}" required />
         <input type="email" name="email" placeholder="Email" value="${citizen.email}" required />
-        <input type="password" name="password" placeholder="Password" required />
-        <button type="submit" class="btn">Register</button>
+        <input type="password" name="password" placeholder="${isUpdate ? 'New Password (leave blank to keep current)' : 'Password'}" ${isUpdate ? '' : 'required'} />
+        
+        <c:if test="${isUpdate}">
+            <div class="password-note">💡 Leave password blank to keep the current password</div>
+        </c:if>
+        
+        <button type="submit" class="btn ${isUpdate ? 'btn-update' : ''}">
+            ${isUpdate ? ' Update' : ' Register'}
+        </button>
     </form>
 
-    <a href="/" class="btn btn-secondary">Back to Login</a>
+    <a href="${isProfile ? '/profile' : (isUpdate ? '/citizens' : '/')}" class="btn btn-secondary">
+         Back to ${isProfile ? 'Profile' : (isUpdate ? 'Citizens List' : 'Login')}
+    </a>
 </div>
 </body>
 </html>
