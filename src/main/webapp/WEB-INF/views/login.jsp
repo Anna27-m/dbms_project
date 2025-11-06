@@ -14,7 +14,7 @@
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #7b91f2 0%, #b178ea 100%);
             min-height: 100vh;
             padding: 40px 20px;
             display: flex;
@@ -91,8 +91,8 @@
     </c:if>
 
     <form action="/login" method="post">
-        <label for="id">Email or ID</label>
-        <input type="text" id="id" name="id" placeholder="Enter your ID" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
 
         <label for="password">Password</label>
         <input type="password" id="password" name="password" placeholder="Enter your password" required>
